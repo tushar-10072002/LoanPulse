@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LoanPulse</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;margin:0;background:#f6f5fb;color:#222}
+header{background:#4b2e83;color:#fff;padding:12px 24px;display:flex;gap:18px;align-items:center}
+header a{color:#fff}header form{margin-left:auto}
+main{max-width:900px;margin:24px auto;background:#fff;padding:24px;border-radius:10px}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:6px 8px;text-align:left}
+th{background:#dcebfa}input,select{padding:6px;margin:2px 0}
+button{background:#4b2e83;color:#fff;border:0;padding:8px 14px;border-radius:6px;cursor:pointer}
+.msg{background:#e8e1f5;padding:8px}
+</style>
+</head>
+<body>
+<header><b>LoanPulse</b>
+{% if user.is_authenticated %}
+<a href="{% url 'home' %}">Home</a> <a href="{% url 'apply' %}">Apply</a>
+<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Logout ({{ user.username }})</button></form>
+{% endif %}
+</header>
+<main>
+{% for message in messages %}<p class="msg">{{ message }}</p>{% endfor %}
+{% block content %}{% endblock %}
+</main>
+</body>
+</html>

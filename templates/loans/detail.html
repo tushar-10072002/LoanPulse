@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Application #{{ application.pk }}: {{ application.get_status_display }}</h2>
+<p>{{ application.borrower }} | {{ application.product }} | Rs. {{ application.amount }} | {{ application.tenure }} months | Income Rs. {{ application.monthly_income }}</p>
+{% if application.risk_category %}<p><b>Risk:</b> {{ application.risk_category }} (score {{ application.risk_score }})</p>{% endif %}
+{% if application.remarks %}<p><b>Remarks:</b> {{ application.remarks }}</p>{% endif %}
+{% if assess_form %}
+<h3>Verify documents and assess risk</h3>
+<form method="post" action="{% url 'action' application.pk 'assess' %}">{% csrf_token %}{{ assess_form.as_p }}<button>Assess</button></form>
+{% endif %}
+{% if decision_form %}
+<h3>Decision</h3>
+<form method="post" action="{% url 'action' application.pk 'decide' %}">{% csrf_token %}{{ decision_form.as_p }}
+<button name="choice" value="approve">Approve</button> <button name="choice" value="reject">Reject</button></form>
+{% endif %}
+{% if can_disburse %}
+<form method="post" action="{% url 'action' application.pk 'disburse' %}">{% csrf_token %}<button>Disburse (simulated)</button></form>
+{% endif %}
+{% if payment_form %}
+<h3>Record payment</h3>
+<form method="post" action="{% url 'action' application.pk 'pay' %}">{% csrf_token %}{{ payment_form.as_p }}<button>Pay</button></form>
+{% endif %}
+{% if schedule %}
+<h3>Repayment schedule</h3>
+<table><tr><th>No.</th><th>Due date</th><th>EMI</th><th>Paid</th><th>Overdue</th></tr>
+{% for item, late in schedule %}<tr><td>{{ item.seq }}</td><td>{{ item.due_date }}</td><td>{{ item.amount }}</td><td>{{ item.paid }}</td><td>{{ late }}</td></tr>{% endfor %}
+</table>
+{% endif %}
+{% endblock %}

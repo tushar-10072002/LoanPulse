@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>New loan application</h2>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}<button>Submit</button></form>
+<p>Use only dummy documents and data.</p>
+{% endblock %}
